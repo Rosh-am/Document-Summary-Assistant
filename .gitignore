@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+data/documind.db
+data/*.db
+server.log
+.DS_Store
+*.egg-info/
+.pytest_cache/

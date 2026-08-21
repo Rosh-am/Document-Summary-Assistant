@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>DocuMind</title>
+
+  <meta
+    name="description"
+    content="DocuMind — intelligent document analysis, executive briefs, insights and OCR."
+  >
+
+  <meta name="theme-color" content="#0b1220">
+
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+
+  <!-- =====================================================
+       AMBIENT BACKGROUND
+  ====================================================== -->
+
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+
+  <!-- =====================================================
+       APP SHELL
+  ====================================================== -->
+
+  <div class="shell">
+
+    <!-- ===================================================
+         TOP BAR
+    ==================================================== -->
+
+    <header class="topbar">
+
+      <div class="brand">
+        <span class="brand-mark">✦</span>
+        <span>DocuMind</span>
+      </div>
+
+      <div class="top-actions">
+
+        <!-- HISTORY BUTTON -->
+        <button
+          class="icon-btn"
+          id="historyBtn"
+          type="button"
+          title="Open history"
+          aria-label="Open history"
+        >
+          ◷
+        </button>
+
+
+        <!-- THEME BUTTON -->
+        <button
+          class="icon-btn"
+          id="themeBtn"
+          type="button"
+          title="Toggle appearance"
+          aria-label="Toggle appearance"
+        >
+          <span class="theme-icon">☾</span>
+        </button>
+
+      </div>
+
+    </header>
+
+
+    <!-- ===================================================
+         MAIN
+    ==================================================== -->
+
+    <main>
+
+      <!-- =================================================
+           HERO
+      ================================================== -->
+
+      <section class="hero">
+
+        <div class="hero-grid"></div>
+
+        <div class="hero-copy">
+
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            DOCUMENT INTELLIGENCE
+          </div>
+
+          <h1>
+            Read less.<br>
+            <span>Understand more.</span>
+          </h1>
+
+          <p>
+            Transform dense documents and scanned pages into a
+            focused executive brief, the ideas that matter,
+            and a clearer view of the document itself.
+          </p>
+
+          <div class="hero-pills">
+            <span>PDF</span>
+            <span>OCR</span>
+            <span>Smart briefs</span>
+            <span>Insights</span>
+          </div>
+
+        </div>
+
+
+        <!-- HERO ORBIT -->
+
+        <div class="hero-orbit">
+
+          <div class="orbit-ring ring-one"></div>
+          <div class="orbit-ring ring-two"></div>
+
+          <div class="orbit-card card-a">
+            KEY IDEAS
+            <b>07</b>
+          </div>
+
+          <div class="orbit-card card-b">
+            CLARITY
+            <b>84</b>
+          </div>
+
+          <div class="orbit-core">
+            <span>✦</span>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =================================================
+           WORKSPACE
+      ================================================== -->
+
+      <section class="workspace">
+
+
+        <!-- =================================================
+             SIDEBAR
+        ================================================== -->
+
+        <aside class="sidebar">
+
+          <div class="side-head">
+
+            <div>
+
+              <div class="side-kicker">
+                WORKSPACE
+              </div>
+
+              <h2>
+                Your briefs
+              </h2>
+
+            </div>
+
+            <button
+              class="text-btn"
+              id="clearHistory"
+              type="button"
+            >
+              Clear
+            </button>
+
+          </div>
+
+
+          <!-- HISTORY SEARCH -->
+
+          <div class="history-search">
+
+            <span>⌕</span>
+
+            <input
+              id="historySearch"
+              type="search"
+              placeholder="Search analyses"
+              autocomplete="off"
+            >
+
+          </div>
+
+
+          <!-- HISTORY LIST -->
+
+          <div
+            id="historyList"
+            class="history-list"
+          ></div>
+
+
+          <div class="side-foot">
+            Your original uploads are processed for analysis
+            and are not saved as files.
+          </div>
+
+        </aside>
+
+
+        <!-- =================================================
+             MAIN PANEL
+        ================================================== -->
+
+        <section class="main-panel">
+
+
+          <!-- =================================================
+               START VIEW
+          ================================================== -->
+
+          <div id="startView">
+
+            <div class="section-head">
+
+              <div>
+
+                <span class="step">
+                  01
+                </span>
+
+                <h2>
+                  Bring in a document
+                </h2>
+
+              </div>
+
+              <span class="micro">
+                READY WHEN YOU ARE
+              </span>
+
+            </div>
+
+
+            <!-- UPLOAD ZONE -->
+
+            <div
+              class="upload-zone"
+              id="dropZone"
+            >
+
+              <input
+                type="file"
+                id="fileInput"
+                accept=".pdf,.png,.jpg,.jpeg,.webp,.tif,.tiff"
+                hidden
+              >
+
+              <div class="upload-icon">
+                <span>↑</span>
+              </div>
+
+              <h3>
+                Drop your document here
+              </h3>
+
+              <p>
+                or
+
+                <button
+                  id="browseBtn"
+                  class="link-btn"
+                  type="button"
+                >
+                  browse files
+                </button>
+
+              </p>
+
+              <div class="upload-meta">
+
+                <span>PDF</span>
+                <span>JPG</span>
+                <span>PNG</span>
+                <span>WEBP</span>
+
+                <em>
+                  Up to 25 MB
+                </em>
+
+              </div>
+
+            </div>
+
+
+            <!-- SELECTED FILE -->
+
+            <div
+              id="selectedFile"
+              class="selected-file hidden"
+            >
+
+              <div class="file-symbol">
+                ▤
+              </div>
+
+              <div class="file-info">
+
+                <b id="fileName">
+                  document.pdf
+                </b>
+
+                <span id="fileMeta">
+                  0 MB
+                </span>
+
+              </div>
+
+              <button
+                id="removeFile"
+                class="remove-btn"
+                type="button"
+                aria-label="Remove selected file"
+              >
+                ×
+              </button>
+
+            </div>
+
+
+            <!-- SUMMARY CONTROLS -->
+
+            <div class="control-row">
+
+              <div class="depth-card">
+
+                <div class="control-label">
+                  SUMMARY DEPTH
+                </div>
+
+                <div
+                  class="depth-options"
+                  id="depthOptions"
+                >
+
+                  <button
+                    type="button"
+                    data-depth="Short"
+                  >
+                    Short
+
+                    <small>
+                      quick scan
+                    </small>
+
+                  </button>
+
+
+                  <button
+                    type="button"
+                    data-depth="Medium"
+                    class="active"
+                  >
+                    Medium
+
+                    <small>
+                      balanced
+                    </small>
+
+                  </button>
+
+
+                  <button
+                    type="button"
+                    data-depth="Long"
+                  >
+                    Long
+
+                    <small>
+                      deep brief
+                    </small>
+
+                  </button>
+
+                </div>
+
+              </div>
+
+
+              <button
+                id="analyzeBtn"
+                class="primary-btn"
+                type="button"
+                disabled
+              >
+
+                <span>✦</span>
+
+                Analyze document
+
+                <b>↗</b>
+
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- =================================================
+               LOADING VIEW
+          ================================================== -->
+
+          <div
+            id="loadingView"
+            class="loading-view hidden"
+          >
+
+            <div class="loader-orb">
+              <span>✦</span>
+            </div>
+
+            <div class="loading-title">
+              Building your brief
+              <span class="dots">...</span>
+            </div>
+
+            <p id="loadingMessage">
+              Reading the document
+            </p>
+
+            <div class="progress-track">
+
+              <div
+                id="progressBar"
+                style="width: 0%"
+              ></div>
+
+            </div>
+
+            <div class="loading-steps">
+
+              <span class="done">
+                01 · Read
+              </span>
+
+              <span id="step02">
+                02 · Understand
+              </span>
+
+              <span id="step03">
+                03 · Shape
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <!-- =================================================
+               RESULT VIEW
+          ================================================== -->
+
+          <div
+            id="resultView"
+            class="hidden"
+          >
+
+
+            <!-- RESULT HEADER -->
+
+            <div class="result-top">
+
+              <div>
+
+                <div class="eyebrow dark">
+                  ANALYSIS COMPLETE
+                </div>
+
+                <h2 id="resultTitle">
+                  Document
+                </h2>
+
+
+                <!-- RESULT METADATA -->
+
+                <div
+                  class="result-meta"
+                  id="resultMeta"
+                ></div>
+
+
+                <!-- RESULT EXTRACTION METHOD -->
+
+                <div
+                  class="result-method"
+                  id="resultMethod"
+                ></div>
+
+              </div>
+
+
+              <div class="result-actions">
+
+                <button
+                  class="secondary-btn"
+                  id="newBtn"
+                  type="button"
+                >
+                  + New analysis
+                </button>
+
+                <button
+                  class="primary-mini"
+                  id="exportBtn"
+                  type="button"
+                >
+                  Export brief ↗
+                </button>
+
+              </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 METRICS
+            ================================================== -->
+
+            <div
+              class="metrics"
+              id="metrics"
+            ></div>
+
+
+            <!-- =================================================
+                 RESULT GRID
+            ================================================== -->
+
+            <div class="result-grid">
+
+
+              <!-- EXECUTIVE BRIEF -->
+
+              <section class="brief-card feature-card">
+
+                <div class="card-label">
+                  EXECUTIVE BRIEF
+                  <span>✦</span>
+                </div>
+
+
+                <p
+                  id="summaryText"
+                  class="summary-text"
+                ></p>
+
+
+                <!-- KEY IDEAS -->
+
+                <div class="subsection">
+
+                  <div class="subhead">
+                    KEY IDEAS
+                  </div>
+
+                  <div id="keyPoints"></div>
+
+                </div>
+
+
+                <!-- KEYWORDS -->
+
+                <div class="subsection">
+
+                  <div class="subhead">
+                    DOCUMENT VOCABULARY
+                  </div>
+
+                  <div
+                    id="keywords"
+                    class="tags"
+                  ></div>
+
+                </div>
+
+              </section>
+
+
+              <!-- DOCUMENT DNA -->
+
+              <aside class="brief-card insight-card">
+
+                <div class="card-label">
+                  DOCUMENT DNA
+                  <span>◌</span>
+                </div>
+
+
+                <!-- CLARITY -->
+
+                <div class="clarity">
+
+                  <div
+                    class="clarity-ring"
+                    id="clarityRing"
+                  >
+
+                    <div>
+
+                      <b id="clarityValue">
+                        0
+                      </b>
+
+                      <small>
+                        /100
+                      </small>
+
+                    </div>
+
+                  </div>
+
+
+                  <div>
+
+                    <h3 id="clarityLabel">
+                      Clarity
+                    </h3>
+
+                    <p>
+                      How easy the source is to scan
+                      and understand.
+                    </p>
+
+                  </div>
+
+                </div>
+
+
+                <!-- IMPROVEMENT CUES -->
+
+                <div class="insight-block">
+
+                  <div class="subhead">
+                    IMPROVEMENT CUES
+                  </div>
+
+                  <div id="suggestions"></div>
+
+                </div>
+
+
+                <!-- SECURITY -->
+
+                <div
+                  id="securityBox"
+                  class="security-box"
+                ></div>
+
+              </aside>
+
+            </div>
+
+
+            <!-- =================================================
+                 DETAIL TABS
+            ================================================== -->
+
+            <div class="detail-tabs">
+
+              <button
+                class="tab active"
+                type="button"
+                data-tab="textTab"
+              >
+                Extracted content
+              </button>
+
+              <button
+                class="tab"
+                type="button"
+                data-tab="dataTab"
+              >
+                Analysis data
+              </button>
+
+              <div class="tab-spacer"></div>
+
+              <span
+                id="methodBadge"
+                class="method-badge"
+              ></span>
+
+            </div>
+
+
+            <!-- =================================================
+                 EXTRACTED TEXT TAB
+            ================================================== -->
+
+            <div
+              id="textTab"
+              class="tab-panel"
+            >
+
+              <div class="text-tools">
+
+                <span>
+                  MASKED VIEW
+                </span>
+
+                <button
+                  id="copyText"
+                  type="button"
+                >
+                  Copy text
+                </button>
+
+              </div>
+
+              <pre id="extractedText"></pre>
+
+            </div>
+
+
+            <!-- =================================================
+                 ANALYSIS DATA TAB
+            ================================================== -->
+
+            <div
+              id="dataTab"
+              class="tab-panel hidden"
+            >
+
+              <pre id="jsonData"></pre>
+
+            </div>
+
+          </div>
+
+        </section>
+
+      </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+      DOCUMIND
+
+      <span>•</span>
+
+      DOCUMENT INTELLIGENCE WORKSPACE
+
+    </footer>
+
+  </div>
+
+
+  <!-- =====================================================
+       TOAST
+  ====================================================== -->
+
+  <div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->
+
+  <script src="/static/app.js"></script>
+
+</body>
+</html>
